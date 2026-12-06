@@ -1,0 +1,7 @@
+/dist/
+/.phpunit.cache/
+/vendor/
+/.env
+/.env.*
+__pycache__/
+*.log
