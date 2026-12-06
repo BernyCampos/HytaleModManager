@@ -6,7 +6,7 @@ Browse, install, and maintain CurseForge mods for Hytale servers from Pelican Pa
 
 ![The Discover tab showing the CurseForge catalog, search, and version filters on a Hytale server](docs/screenshots/discover.png)
 
-[Download the import ZIP](https://github.com/BernyCampos/HytaleModManager/releases/tag/v0.1.0) · [Installation guide](docs/INSTALLATION.md) · [Screenshot gallery](docs/SCREENSHOTS.md) · [Report an issue](https://github.com/BernyCampos/HytaleModManager/issues/new)
+[Download the import ZIP](https://github.com/BernyCampos/HytaleModManager/releases/tag/v0.1.1) · [Installation guide](docs/INSTALLATION.md) · [Screenshot gallery](docs/SCREENSHOTS.md) · [Report an issue](https://github.com/BernyCampos/HytaleModManager/issues/new)
 
 ## What you can do
 

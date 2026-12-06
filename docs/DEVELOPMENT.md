@@ -1,13 +1,11 @@
-# Development and release checks
+# Building the plugin
 
-Use an isolated checkout of [Pelican Panel 1.0.0-rc.4](https://github.com/pelican/panel/releases/tag/v1.0.0-rc.4) with dependencies installed from its lockfile. Tests use in-memory SQLite and mocked CurseForge and Wings interactions. Use a separate checkout rather than any production configuration.
-
-From the GitHub checkout:
+Run this from the repository root with Python 3.10 or later:
 
 ```bash
-export HMM_PANEL_PATH=/path/to/isolated/pelican
-php "$HMM_PANEL_PATH/vendor/phpunit/phpunit/phpunit" -c phpunit.xml
 python build-release.py
 ```
 
-The builder packages the runtime files and the standalone preflight, then writes the archive and SHA-256 sidecar under `dist/`. Source tests and the screenshot gallery are available in the repository. Before publishing an update, check the ZIP layout, `panel_version`, installer and queue behavior, and verified release download links.
+The builder writes the install ZIP and its SHA-256 file to `dist/`. It includes the native plugin files and the standalone preflight check. The repository also holds the English user guides and screenshot gallery.
+
+The regression suite is maintained in a separate development workspace. It uses an isolated Pelican 1.0.0-rc.4 checkout, in-memory SQLite, and simulated CurseForge and Wings interactions. The distribution tree excludes development fixtures. Before each release, verify the native ZIP layout, exact panel version, downloadable assets, and checksum.
