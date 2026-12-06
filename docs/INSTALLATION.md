@@ -1,6 +1,6 @@
 # Installation and upgrades
 
-Hytale Mod Manager 0.1.0-rc.23 targets **Pelican Panel 1.0.0-rc.4**, plugin API 1. Check the panel version before importing the ZIP.
+Hytale Mod Manager 0.1.0-rc.24 targets **Pelican Panel 1.0.0-rc.4**, plugin API 1. Check the panel version before importing the ZIP.
 
 ## Requirements
 
@@ -12,7 +12,7 @@ Hytale Mod Manager 0.1.0-rc.23 targets **Pelican Panel 1.0.0-rc.4**, plugin API 
 
 ## Install
 
-1. Download the release ZIP and its matching `.sha256` file. In the download directory, run `sha256sum -c hytale-mod-manager-0.1.0-rc.23.zip.sha256` on Linux. For an optional read-only compatibility check, extract the ZIP outside the panel and run `php hytale-mod-manager/preflight.php /var/www/pelican` from the extraction directory.
+1. Download the release ZIP and its matching `.sha256` file. In the download directory, run `sha256sum -c hytale-mod-manager-0.1.0-rc.24.zip.sha256` on Linux. For an optional read-only compatibility check, extract the ZIP outside the panel and run `php hytale-mod-manager/preflight.php /var/www/pelican` from the extraction directory.
 2. Back up the panel database and configuration. On a shared panel, test native installation with the same plugin set first. Pelican can reconcile other enabled plugins' Composer requirements and rebuild assets during its native installation cycle.
 3. Open **Admin → Plugins → Import** and select the ZIP. Click **Install** for a new or previously unsuccessful installation. Wait for Pelican to report **Enabled**.
 4. Reload the queue worker from the panel directory as the service user. On a standalone installation using `www-data`:
@@ -32,7 +32,7 @@ Grant subusers `hytale-mods.read` for access and `hytale-mods.manage` for change
 
 ## Upgrade or retire
 
-Let active mod operations finish, back up the panel, and import the new ZIP over the existing copy. Pelican rc.4 retains install state and queues the reinstall when replacing an installed plugin. After it finishes, reload the worker. The upgrade preserves the stored key, tracked mods, and history. Keep the panel `APP_KEY` when migrating the installation.
+Let active mod operations finish, back up the panel, and import the new ZIP over the existing copy. Pelican rc.4 retains install state and queues the reinstall when replacing an installed plugin. After it finishes, reload the worker. Once rc.24 is installed, later compatible releases can also be installed with Pelican’s **Update** action when the GitHub feed offers one. The upgrade preserves the stored key, tracked mods, and history. Keep the panel `APP_KEY` when migrating the installation.
 
 To retire the manager without triggering native uninstall, wait until its operations have finished and run `php artisan hmm:retire` as the service user. This disables the manager and keeps its files, settings, and mod records. For interrupted jobs, follow [troubleshooting](TROUBLESHOOTING.md#interrupted-operation).
 

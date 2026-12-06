@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-rc.24 — 2026-12-06
+
+Credit BernyC as the plugin author and configure a GitHub update feed for Pelican 1.0.0-rc.4.
+
 ## 0.1.0-rc.23 — 2026-12-06
 
 Prepare the public GitHub release and Pelican Hub submission. Add English guides, real panel screenshots, and a repository link. Remove source comments without changing plugin behavior. Automatic updates will remain unset until Pelican serves a verified endpoint for the listing.

@@ -1,10 +1,11 @@
 {
     "id": "hytale-mod-manager",
     "name": "Hytale Mod Manager",
-    "author": "Hytale Tools",
-    "version": "0.1.0-rc.23",
+    "author": "BernyC",
+    "version": "0.1.0-rc.24",
     "description": "CurseForge mod management for Hytale servers",
     "url": "https://github.com/BernyCampos/HytaleModManager",
+    "update_url": "https://raw.githubusercontent.com/BernyCampos/HytaleModManager/main/update.json",
     "category": "plugin",
     "namespace": "HytaleTools\\HytaleModManager",
     "class": "HytaleModManagerPlugin",

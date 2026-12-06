@@ -2,11 +2,11 @@
 
 Browse, install, and maintain CurseForge mods for Hytale servers from Pelican Panel. Search the catalog, review the selected archive and its required dependencies, and follow each job in installation history.
 
-**Pelican Panel 1.0.0-rc.4 · Plugin API 1 · MIT · Release candidate**
+**Pelican Panel 1.0.0-rc.4 · Plugin API 1 · MIT · By BernyC · Release candidate**
 
 ![The Discover tab showing the CurseForge catalog, search, and version filters on a Hytale server](docs/screenshots/discover.png)
 
-[Download the import ZIP](https://github.com/BernyCampos/HytaleModManager/releases/tag/v0.1.0-rc.23) · [Installation guide](docs/INSTALLATION.md) · [Screenshot gallery](docs/SCREENSHOTS.md) · [Report an issue](https://github.com/BernyCampos/HytaleModManager/issues/new)
+[Download the import ZIP](https://github.com/BernyCampos/HytaleModManager/releases/tag/v0.1.0-rc.24) · [Installation guide](docs/INSTALLATION.md) · [Screenshot gallery](docs/SCREENSHOTS.md) · [Report an issue](https://github.com/BernyCampos/HytaleModManager/issues/new)
 
 ## What you can do
 

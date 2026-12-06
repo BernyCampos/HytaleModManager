@@ -3,14 +3,15 @@
 | Field | Value |
 | --- | --- |
 | Name | Hytale Mod Manager |
+| Author | BernyC |
 | Suggested category | Game Integrations |
 | Plugin ID | `hytale-mod-manager` |
-| Release | `0.1.0-rc.23` · release candidate |
+| Release | `0.1.0-rc.24` · release candidate |
 | Compatibility | Pelican Panel `1.0.0-rc.4`, plugin API `1` |
 | License | MIT |
 | Keywords | Hytale, CurseForge, mods, mod manager, server management, Wings |
 | Source and support | [GitHub repository](https://github.com/BernyCampos/HytaleModManager) · [Issues](https://github.com/BernyCampos/HytaleModManager/issues) |
-| Download | [GitHub prerelease and SHA-256](https://github.com/BernyCampos/HytaleModManager/releases/tag/v0.1.0-rc.23) |
+| Download | [GitHub prerelease and SHA-256](https://github.com/BernyCampos/HytaleModManager/releases/tag/v0.1.0-rc.24) |
 
 ## Short description
 
@@ -34,6 +35,8 @@ Use [Discover](screenshots/discover.png) as the cover. Add [Installed](screensho
 
 Submit the installable release asset, not GitHub's automatically generated source archive. Its root contains `hytale-mod-manager/plugin.json`. The install ZIP excludes repository docs, screenshots, tests, and development tools.
 
-This release uses manual imports. The new canonical Pelican marketplace is [pelican.dev/plugins](https://pelican.dev/plugins). When the Hub listing is approved and serves valid JSON for the assigned slug, set `update_url` **in `plugin.json`** to `https://pelican.dev/plugins/<approved-slug>/update.json` in a later release. Verify that the response lists the supported panel version and links to the correct downloadable ZIP. The expected endpoint for `hytale-mod-manager` returned HTTP 404 when this release was prepared.
+Version 0.1.0-rc.24 checks for updates using the project's [GitHub update feed](https://raw.githubusercontent.com/BernyCampos/HytaleModManager/main/update.json). The feed advertises the matching release ZIP and SHA-256 for Pelican 1.0.0-rc.4 only. Installations that predate this feed must import rc.24 once.
+
+The canonical Pelican marketplace is [pelican.dev/plugins](https://pelican.dev/plugins). Once the listing is approved and its update feed returns valid JSON, a later release can set the manifest's update URL to https://pelican.dev/plugins/<approved-slug>/update.json. The expected plugin endpoint currently returns HTTP 404.
 
 Hub review and approval are separate from a GitHub release. See the [official plugin manifest and publishing reference](https://pelican.dev/docs/panel/advanced/plugins/).
