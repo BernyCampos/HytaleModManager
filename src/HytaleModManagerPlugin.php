@@ -41,18 +41,19 @@ class HytaleModManagerPlugin implements Plugin, HasPluginSettings
 
     public function getSettingsFormData(): array
     {
-        abort_unless(auth()->user()?->can('update plugin'), 403);
+        abort_unless(!config('panel.demo') && auth()->user()?->can('update plugin'), 403);
         return app(Settings::class)->options() + ['api_key' => '', 'clear_key' => false];
     }
 
     public function getSettingsForm(): array
     {
+        abort_unless(!config('panel.demo') && auth()->user()?->can('update plugin'), 403);
         $t = fn ($key) => trans('hytale-mod-manager::messages.'.$key, [], 'en');
         return [
             TextInput::make('api_key')->label($t('api_key'))->password()->autocomplete('new-password')->helperText($t('key_help')),
             Toggle::make('clear_key')->label($t('clear_key')),
             Actions::make([Action::make('test_connection')->label($t('test_connection'))->action(function () {
-                abort_unless(auth()->user()?->can('update plugin'), 403);
+                abort_unless(!config('panel.demo') && auth()->user()?->can('update plugin'), 403);
                 try {
                     $id = app(CurseForge::class)->gameId();
                     Notification::make()->title(trans('hytale-mod-manager::messages.connection_ok', ['id' => $id], 'en'))->success()->send();

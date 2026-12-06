@@ -2,7 +2,7 @@
     "id": "hytale-mod-manager",
     "name": "Hytale Mod Manager",
     "author": "BernyC",
-    "version": "0.1.1",
+    "version": "0.1.2-rc.1",
     "description": "CurseForge mod management for Hytale servers",
     "url": "https://github.com/BernyCampos/HytaleModManager",
     "update_url": "https://pelican.dev/plugins/hytale-mod-manager/update.json",
@@ -13,7 +13,7 @@
         "admin",
         "server"
     ],
-    "panel_version": "1.0.0-rc.4",
+    "panel_version": "1.0.0-rc.5",
     "api_version": 1,
     "composer_packages": {}
 }

@@ -25,7 +25,7 @@ class Settings
 
     public function save(array $input): void
     {
-        abort_unless(auth()->user()?->can('update plugin'), 403);
+        abort_unless(!config('panel.demo') && auth()->user()?->can('update plugin'), 403);
         $data = Validator::make($input, [
             'api_key' => 'nullable|string|max:512', 'clear_key' => 'boolean',
             'enabled' => 'required|boolean', 'allow_beta' => 'required|boolean',
