@@ -22,7 +22,7 @@ Hytale Mod Manager 0.1.0-rc.23 targets **Pelican Panel 1.0.0-rc.4**, plugin API 
    ```
 
    The worker exits after its current job. Wait for the supervisor to start a fresh process. For Docker or other setups, run the same Artisan command in the panel environment as its service account.
-5. Open the plugin's **Settings**. Save the CurseForge key, enable the manager, and test the saved connection. Approve custom eggs only if needed. Open a supported server and choose **Hytale Mods**.
+5. Open the plugin's [**Settings**](SCREENSHOTS.md#administrator-settings). Save the CurseForge key, enable the manager, and test the saved connection. Approve custom eggs only if needed. Open a supported server and choose **Hytale Mods**.
 
 ## Configure eggs and permissions
 

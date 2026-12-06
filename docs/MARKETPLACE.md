@@ -28,7 +28,7 @@ The plugin contacts CurseForge for catalog data and authorized downloads from pu
 
 ## Screenshots
 
-Use [Discover](screenshots/discover.png) as the cover. Add [Installed](screenshots/installed.png), [Updates](screenshots/updates.png), [Installation history](screenshots/history.png), and [Version filter](screenshots/version-filter.png) to the gallery.
+Use [Discover](screenshots/discover.png) as the cover. Add [Installed](screenshots/installed.png), [Updates](screenshots/updates.png), [Installation history](screenshots/history.png), [Version filter](screenshots/version-filter.png), and [Administrator settings](screenshots/settings.png) to the gallery.
 
 ## Submission and update URL
 

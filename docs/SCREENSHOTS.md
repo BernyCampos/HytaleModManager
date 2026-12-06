@@ -31,3 +31,9 @@ The example shows completed install, uninstall, and forget operations. Choose **
 Filtering for the CurseForge `0.7` tag narrows the catalog. The plugin checks the selected file against the actual installed server version before queuing it.
 
 ![Discover tab filtered by the Hytale 0.7 game version tag](screenshots/version-filter.png)
+
+## Administrator settings
+
+Save a CurseForge API key, test the saved connection, and enable the manager. The example shows a custom egg override for the working directory and installed-version variable. The API key field is blank in the capture.
+
+![Administrator settings with a blank CurseForge API key field, connection test, manager toggle, and custom egg override](screenshots/settings.png)
