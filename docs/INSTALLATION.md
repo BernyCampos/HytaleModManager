@@ -1,6 +1,6 @@
 # Installation and upgrades
 
-Hytale Mod Manager 0.1.0-rc.25 targets **Pelican Panel 1.0.0-rc.4**, plugin API 1. Check the panel version before importing the ZIP.
+Hytale Mod Manager 0.1.0 targets **Pelican Panel 1.0.0-rc.4**, plugin API 1. Check the panel version before importing the ZIP.
 
 ## Requirements
 
@@ -12,7 +12,7 @@ Hytale Mod Manager 0.1.0-rc.25 targets **Pelican Panel 1.0.0-rc.4**, plugin API 
 
 ## Install
 
-1. Download the release ZIP and its matching `.sha256` file. In the download directory, run `sha256sum -c hytale-mod-manager-0.1.0-rc.25.zip.sha256` on Linux. For an optional read-only compatibility check, extract the ZIP outside the panel and run `php hytale-mod-manager/preflight.php /var/www/pelican` from the extraction directory.
+1. Download the release ZIP and its matching `.sha256` file. In the download directory, run `sha256sum -c hytale-mod-manager-0.1.0.zip.sha256` on Linux. For an optional read-only compatibility check, extract the ZIP outside the panel and run `php hytale-mod-manager/preflight.php /var/www/pelican` from the extraction directory.
 2. Back up the panel database and configuration. On a shared panel, test native installation with the same plugin set first. Pelican can reconcile other enabled plugins' Composer requirements and rebuild assets during its native installation cycle.
 3. Open **Admin → Plugins → Import** and select the ZIP. Click **Install** for a new or previously unsuccessful installation. Wait for Pelican to report **Enabled**.
 4. Reload the queue worker from the panel directory as the service user. On a standalone installation using `www-data`:

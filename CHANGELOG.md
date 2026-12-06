@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0 — 2026-12-06
+
+Promote the rc.25 package to the stable release channel with the same Pelican rc.4 compatibility and Pelican Hub update URL.
+
 ## 0.1.0-rc.25 — 2026-12-06
 
 Set the canonical Pelican Hub update URL in the manifest for marketplace submission.

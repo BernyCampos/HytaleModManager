@@ -6,12 +6,12 @@
 | Author | BernyC |
 | Suggested category | Game Integrations |
 | Plugin ID | `hytale-mod-manager` |
-| Release | `0.1.0-rc.25` · release candidate |
+| Release | `0.1.0` · stable release |
 | Compatibility | Pelican Panel `1.0.0-rc.4`, plugin API `1` |
 | License | MIT |
 | Keywords | Hytale, CurseForge, mods, mod manager, server management, Wings |
 | Source and support | [GitHub repository](https://github.com/BernyCampos/HytaleModManager) · [Issues](https://github.com/BernyCampos/HytaleModManager/issues) |
-| Download | [GitHub prerelease and SHA-256](https://github.com/BernyCampos/HytaleModManager/releases/tag/v0.1.0-rc.25) |
+| Download | [GitHub release and SHA-256](https://github.com/BernyCampos/HytaleModManager/releases/tag/v0.1.0) |
 
 ## Short description
 
@@ -35,8 +35,8 @@ Use [Discover](screenshots/discover.png) as the cover. Add [Installed](screensho
 
 Submit the installable release asset, not GitHub's automatically generated source archive. Its root contains `hytale-mod-manager/plugin.json`. The install ZIP excludes repository docs, screenshots, tests, and development tools.
 
-The rc.25 manifest uses the [Pelican Hub update feed](https://pelican.dev/plugins/hytale-mod-manager/update.json). Update checks through this feed depend on Pelican Hub publishing it under the approved slug. The endpoint may be unavailable while the listing is under review. Once it is live, confirm the feed lists Pelican 1.0.0-rc.4 and links to a valid Hytale Mod Manager ZIP.
+The 0.1.0 manifest uses the [Pelican Hub update feed](https://pelican.dev/plugins/hytale-mod-manager/update.json). Update checks through this feed depend on Pelican Hub publishing it under the approved slug. The endpoint may be unavailable while the listing is under review. Once it is live, confirm the feed lists Pelican 1.0.0-rc.4 and links to a valid Hytale Mod Manager ZIP.
 
-The [GitHub update feed](https://raw.githubusercontent.com/BernyCampos/HytaleModManager/main/update.json) remains available to rc.24 installations. It continues to advertise rc.24 while the rc.25 listing is pending. You can import rc.25 manually or use the approved listing once it is available.
+The [GitHub update feed](https://raw.githubusercontent.com/BernyCampos/HytaleModManager/main/update.json) remains available to rc.24 installations. It continues to advertise rc.24 while the stable listing is pending. You can import 0.1.0 manually or use the approved listing once it is available.
 
 Hub review and approval are separate from a GitHub release. See the [official plugin manifest and publishing reference](https://pelican.dev/docs/panel/advanced/plugins/).
