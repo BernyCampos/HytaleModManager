@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.2-rc.1 — 2026-12-06
+## 0.1.2 — 2026-12-06
 
-Release candidate targeting Pelican Panel 1.0.0-rc.5 (plugin API 1). Live staging validation pending.
+Release targeting Pelican Panel 1.0.0-rc.5 (plugin API 1). Live staging validation pending.
 
 - Recheck native tenant access and current user/server records before authorized operations.
 - Disable Hytale mod management and plugin settings in Pelican's public demo mode.

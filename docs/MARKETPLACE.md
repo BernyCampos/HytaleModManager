@@ -6,12 +6,12 @@
 | Author | BernyC |
 | Suggested category | Game Integrations |
 | Plugin ID | `hytale-mod-manager` |
-| Release | `0.1.2-rc.1` · candidate; not yet approved for distribution |
+| Release | `0.1.2` · stable release; Hub approval separate |
 | Compatibility | Pelican Panel `1.0.0-rc.5`, plugin API `1` |
 | License | MIT |
 | Keywords | Hytale, CurseForge, mods, mod manager, server management, Wings |
 | Source and support | [GitHub repository](https://github.com/BernyCampos/HytaleModManager) · [Issues](https://github.com/BernyCampos/HytaleModManager/issues) |
-| Download | Pending validated release asset and SHA-256 |
+| Download | [GitHub release and SHA-256](https://github.com/BernyCampos/HytaleModManager/releases/tag/v0.1.2) |
 
 ## Short description
 
@@ -35,6 +35,6 @@ Use [Discover](screenshots/discover.png) as the cover. Add [Installed](screensho
 
 Submit the installable release asset, not GitHub's automatically generated source archive. Its root contains `hytale-mod-manager/plugin.json`. The install ZIP excludes repository docs and screenshots. Development fixtures are maintained separately from the repository tree synchronized for distribution.
 
-The candidate manifest uses the [Pelican Hub update feed](https://pelican.dev/plugins/hytale-mod-manager/update.json). Update checks through this feed depend on Pelican Hub publishing it under the approved slug. The endpoint may be unavailable while the listing is under review. Once it is live, confirm the feed lists Pelican 1.0.0-rc.5 and links to a valid Hytale Mod Manager ZIP.
+The release manifest uses the [Pelican Hub update feed](https://pelican.dev/plugins/hytale-mod-manager/update.json). Update checks through this feed depend on Pelican Hub publishing it under the approved slug. The endpoint may be unavailable while the listing is under review. Once it is live, confirm the feed lists Pelican 1.0.0-rc.5 and links to a valid Hytale Mod Manager ZIP.
 
 Hub review and approval are separate from a GitHub release. See the [official plugin manifest and publishing reference](https://pelican.dev/docs/panel/advanced/plugins/).
