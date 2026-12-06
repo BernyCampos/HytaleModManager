@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-rc.25 — 2026-12-06
+
+Set the canonical Pelican Hub update URL in the manifest for marketplace submission.
+
 ## 0.1.0-rc.24 — 2026-12-06
 
 Credit BernyC as the plugin author and configure a GitHub update feed for Pelican 1.0.0-rc.4.
