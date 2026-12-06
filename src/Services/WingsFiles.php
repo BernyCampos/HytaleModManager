@@ -8,6 +8,7 @@ use App\Repositories\Daemon\DaemonServerRepository;
 use HytaleTools\HytaleModManager\Contracts\ServerFiles;
 use HytaleTools\HytaleModManager\Domain\Failure;
 use HytaleTools\HytaleModManager\Domain\Paths;
+use Psr\Http\Message\ResponseInterface;
 
 class WingsFiles implements ServerFiles
 {
@@ -29,13 +30,30 @@ class WingsFiles implements ServerFiles
         if (!$entry || !$entry['file'] || ($entry['symlink'] ?? true) || $entry['size'] > $maxBytes) {
             throw new Failure('file_changed');
         }
-        $response = $this->files($server)->getHttpClient()->timeout(90)->withOptions([
-            'progress' => function ($total, $downloaded) use ($maxBytes) {
-                if ($total > $maxBytes || $downloaded > $maxBytes) {
-                    throw new Failure('download_limit');
-                }
-            },
-        ])->get('/api/servers/'.$server->uuid.'/files/contents', ['file' => '/'.$path]);
+        $tooLarge = false;
+        $limit = function (int $length) use ($maxBytes, &$tooLarge): void {
+            if ($length > $maxBytes) {
+                $tooLarge = true;
+                throw new Failure('download_limit');
+            }
+        };
+        try {
+            // Match rc.5's early size rejection, retaining the longer timeout for mod archives.
+            $response = $this->files($server)->getHttpClient()->timeout(90)->withOptions([
+                'on_headers' => function (ResponseInterface $response) use ($limit): void {
+                    $limit((int) $response->getHeaderLine('Content-Length'));
+                },
+                'progress' => function ($total, $downloaded) use ($limit): void {
+                    $limit((int) $total);
+                    $limit((int) $downloaded);
+                },
+            ])->get('/api/servers/'.$server->uuid.'/files/contents', ['file' => '/'.$path])->throw();
+        } catch (\Throwable $error) {
+            if ($tooLarge) {
+                throw new Failure('download_limit');
+            }
+            throw $error;
+        }
         $bytes = $response->body();
         if (strlen($bytes) > $maxBytes) {
             throw new Failure('download_limit');

@@ -53,6 +53,7 @@ final class Preflight
             }
         }
         $notes[] = 'Native Pelican installation can run yarn install/build even for this dependency-free plugin. Only a staging lifecycle test verifies the resulting assets.';
+        $notes[] = 'Pelican rc.5 adds native p:environment:preflight --with-database and p:environment:health; run them as the panel service account before and after import.';
         $notes[] = 'Not checked: database, effective environment overrides, queue health/pending jobs, FPM extensions, all autoload entries, permissions, CurseForge or Wings connectivity.';
         return ['version' => $version, 'errors' => $errors, 'notes' => $notes];
     }

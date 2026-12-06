@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parent
 plugin = root if (root / "plugin.json").is_file() else root / "hytale-mod-manager"
 manifest = json.loads((plugin / "plugin.json").read_text(encoding="utf-8"))
 assert manifest["id"] == "hytale-mod-manager" and "meta" not in manifest
-assert manifest["panel_version"] == "1.0.0-rc.4", "Revalidate native contracts before changing the supported panel"
+assert manifest["panel_version"] == "1.0.0-rc.5", "Revalidate native contracts before changing the supported panel"
 assert manifest["api_version"] == 1 and manifest["category"] == "plugin"
 assert manifest.get("composer_packages") == {}, "This plugin must not request Composer packages"
 assert not (plugin / "composer.json").exists(), "Runtime dependencies belong to the panel"

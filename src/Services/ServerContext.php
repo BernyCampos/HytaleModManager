@@ -21,7 +21,7 @@ class ServerContext
     public function egg(Server $server): array
     {
         $options = $this->settings->options();
-        if (!$options['enabled'] || $server->isInConflictState()) {
+        if (config('panel.demo') || !$options['enabled'] || $server->isInConflictState()) {
             throw new Failure('server_unavailable');
         }
         foreach ($options['eggs'] as $egg) {
@@ -72,7 +72,16 @@ class ServerContext
 
     public function authorize(User $user, Server $server, string $ability = 'read'): void
     {
+        // Re-read membership and node/role state: queued operations can outlive a permission change.
+        $user = $user->fresh();
+        $server = $server->fresh();
+        if (!$user || !$server || !in_array($ability, ['read', 'manage'], true)
+            || !$user->canAccessTenant($server)) {
+            throw new Failure('permission_denied');
+        }
         $this->egg($server);
+        // Direct owner/subuser access is independent of an administrator's node scope.
+        // Administrative access still goes through Pelican's server update policy.
         $allowed = $server->owner_id === $user->id || $user->can('update', $server)
             || $server->subusers()->where('user_id', $user->id)->get()->contains(
                 fn ($subuser) => in_array('hytale-mods.'.$ability, $subuser->permissions ?? [], true)
