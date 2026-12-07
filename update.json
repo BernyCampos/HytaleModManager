@@ -1,7 +1,6 @@
 {
-  "1.0.0-rc.4": {
-    "version": "0.1.0-rc.24",
-    "download_url": "https://github.com/BernyCampos/HytaleModManager/releases/download/v0.1.0-rc.24/hytale-mod-manager-0.1.0-rc.24.zip",
-    "sha256": "1593f82989971d2de1f031f9c76225035715cb2de7b265694ef7d56e274f72cc"
+  "*": {
+    "version": "0.1.3",
+    "download_url": "https://github.com/BernyCampos/HytaleModManager/releases/download/v0.1.3/hytale-mod-manager-0.1.3.zip"
   }
 }

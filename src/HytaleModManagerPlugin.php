@@ -48,7 +48,7 @@ class HytaleModManagerPlugin implements Plugin, HasPluginSettings
     public function getSettingsForm(): array
     {
         abort_unless(!config('panel.demo') && auth()->user()?->can('update plugin'), 403);
-        $t = fn ($key) => trans('hytale-mod-manager::messages.'.$key, [], 'en');
+        $t = fn ($key) => trans('hytale-mod-manager::messages.'.$key, []);
         return [
             TextInput::make('api_key')->label($t('api_key'))->password()->autocomplete('new-password')->helperText($t('key_help')),
             Toggle::make('clear_key')->label($t('clear_key')),
@@ -56,9 +56,9 @@ class HytaleModManagerPlugin implements Plugin, HasPluginSettings
                 abort_unless(!config('panel.demo') && auth()->user()?->can('update plugin'), 403);
                 try {
                     $id = app(CurseForge::class)->gameId();
-                    Notification::make()->title(trans('hytale-mod-manager::messages.connection_ok', ['id' => $id], 'en'))->success()->send();
+                    Notification::make()->title(trans('hytale-mod-manager::messages.connection_ok', ['id' => $id]))->success()->send();
                 } catch (Failure $error) {
-                    Notification::make()->title(trans('hytale-mod-manager::messages.errors.'.$error->reason, [], 'en'))->danger()->send();
+                    Notification::make()->title(trans('hytale-mod-manager::messages.errors.'.$error->reason, []))->danger()->send();
                 }
             })]),
             Toggle::make('enabled')->label($t('plugin_enabled'))->required(),
@@ -80,6 +80,6 @@ class HytaleModManagerPlugin implements Plugin, HasPluginSettings
     public function saveSettings(array $data): void
     {
         app(Settings::class)->save($data);
-        Notification::make()->title(trans('hytale-mod-manager::messages.saved', [], 'en'))->success()->send();
+        Notification::make()->title(trans('hytale-mod-manager::messages.saved', []))->success()->send();
     }
 }

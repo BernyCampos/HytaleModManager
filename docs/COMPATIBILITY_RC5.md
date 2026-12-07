@@ -2,7 +2,8 @@
 
 | Item | Supported behavior |
 | --- | --- |
-| Pelican Panel | **1.0.0-rc.5** with plugin API 1. The manifest requires the exact panel release; runtime acceptance for this release is pending. |
+| Pelican Panel | **1.0.0-rc.5 or any later 1.x release** with plugin API 1. The manifest uses the caret range `^1.0.0-rc.5`. A version without `^` is an exact pin and makes Pelican mark the plugin **incompatible** after any panel upgrade. |
+| Languages | English and Spanish, following each user's panel language. |
 | Theme support | The plugin adds a server page and inherits Pelican's active theme. The theme switcher remains available for theme plugins. |
 | Hytale eggs | The recognized official egg reads the actual installed build from `Server/.version`. Custom eggs use an administrator-controlled version variable. |
 | Archives | Standard JAR and ZIP archives containing a root `manifest.json` and a supported published hash. |

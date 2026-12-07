@@ -69,7 +69,7 @@ class Mods extends Page
 
     public static function getNavigationLabel(): string
     {
-        return trans('hytale-mod-manager::messages.title', [], 'en');
+        return trans('hytale-mod-manager::messages.title', []);
     }
 
     public function getTitle(): string
@@ -309,6 +309,6 @@ class Mods extends Page
 
     private function t(string $key, array $replace = []): string
     {
-        return trans('hytale-mod-manager::messages.'.$key, $replace, 'en');
+        return trans('hytale-mod-manager::messages.'.$key, $replace);
     }
 }

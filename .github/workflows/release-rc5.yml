@@ -1,4 +1,4 @@
-name: Package Pelican rc.5 release
+name: Package release
 on:
   push:
     branches: [main]
@@ -20,21 +20,22 @@ jobs:
           coverage: none
       - name: Validate release and PHP syntax
         run: |
-          python -c 'import json; m=json.load(open("plugin.json")); assert m["version"]=="0.1.2" and m["panel_version"]=="1.0.0-rc.5"'
+          python -c 'import json; m=json.load(open("plugin.json")); assert m["panel_version"].startswith("^1.0.0-rc.")'
+          echo "VERSION=$(python -c 'import json; print(json.load(open("plugin.json"))["version"])')" >> "$GITHUB_ENV"
           find src config database lang -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l preflight.php
       - name: Build and verify install ZIP
         run: |
           python build-release.py
           cd dist
-          sha256sum -c hytale-mod-manager-0.1.2.zip.sha256
+          sha256sum -c "hytale-mod-manager-${VERSION}.zip.sha256"
       - name: Publish stable release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=v0.1.2
+          tag="v${VERSION}"
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Release already exists; refusing to overwrite."
             exit 0
           fi
-          gh release create "$tag" dist/hytale-mod-manager-0.1.2.zip dist/hytale-mod-manager-0.1.2.zip.sha256 --target "$GITHUB_SHA" --latest --title "Hytale Mod Manager 0.1.2 | Pelican rc.5" --notes "Targets Pelican Panel 1.0.0-rc.5 and plugin API 1. Includes tenant authorization rechecks, demo-mode protection, bounded Wings downloads, and updated health-check instructions. PHP syntax and ZIP checksum verified by the release workflow; live panel installation, queue and Wings integration remain unverified. Back up the panel and test on staging before production. Existing settings and database schema are unchanged."
+          gh release create "$tag" "dist/hytale-mod-manager-${VERSION}.zip" "dist/hytale-mod-manager-${VERSION}.zip.sha256" --target "$GITHUB_SHA" --latest --title "Hytale Mod Manager ${VERSION}" --notes-file <(python -c 'import re; t=open("CHANGELOG.md").read(); print(re.split(r"\n## ", t)[1].split("\n",1)[1].strip())')

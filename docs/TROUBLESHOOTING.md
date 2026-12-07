@@ -2,6 +2,8 @@
 
 | Symptom | What to check |
 | --- | --- |
+| The plugin shows **Incompatible** | The manifest's `panel_version` must be a range such as `^1.0.0-rc.5`. Install 0.1.3 or later. |
+| Fatal error: `tests/Integration/Api/Fixtures/random_int.php` not found, `php artisan` stops working | Composer rebuilt Pelican's autoload with development entries. As the panel service account, run `composer dump-autoload --no-dev --optimize` in the panel directory, then `php artisan optimize:clear`. |
 | **Hytale Mods** is missing | Confirm the plugin is enabled, the egg is recognized or approved, and the user can access it. |
 | The server version is missing or incorrect | Check `Server/.version` for the recognized egg, or the exact protected version variable for a custom egg. |
 | No compatible file is offered | Open project details and review the published tags, archive eligibility, and the installed Hytale build. |

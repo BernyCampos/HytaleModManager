@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Http;
 
 class CurseForge
 {
+    private ?int $gameId = null;
+
     public function __construct(private Settings $settings) {}
 
     public function request(string $path, array $query = [], bool $cache = true): array
@@ -57,6 +59,11 @@ class CurseForge
     }
 
     public function gameId(): int
+    {
+        return $this->gameId ??= $this->findGameId();
+    }
+
+    private function findGameId(): int
     {
         for ($index = 0; $index < 10000; $index += 50) {
             $page = $this->request('/games', ['index' => $index, 'pageSize' => 50]);

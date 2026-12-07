@@ -6,17 +6,36 @@ use HytaleTools\HytaleModManager\Domain\Failure;
 use HytaleTools\HytaleModManager\Domain\Paths;
 use HytaleTools\HytaleModManager\Models\Setting;
 use Illuminate\Support\Facades\Validator;
+use Throwable;
 
 class Settings
 {
+    // Bound as a scoped instance: reset per HTTP request and per queued job, so workers never keep stale settings.
+    private ?Setting $record = null;
+    private bool $loaded = false;
+
+    private function record(): ?Setting
+    {
+        if (!$this->loaded) {
+            try {
+                $this->record = Setting::find(1);
+            } catch (Throwable) {
+                // Migrations not run yet (plugin enabled before install finished): fall back to defaults.
+                $this->record = null;
+            }
+            $this->loaded = true;
+        }
+        return $this->record;
+    }
+
     public function options(): array
     {
-        return array_replace(require __DIR__.'/../../config/hytale-mod-manager.php', Setting::find(1)?->options ?? [], ['locale' => 'en']);
+        return array_replace(require __DIR__.'/../../config/hytale-mod-manager.php', $this->record()?->options ?? [], ['locale' => 'en']);
     }
 
     public function key(): string
     {
-        $key = Setting::find(1)?->api_key;
+        $key = $this->record()?->api_key;
         if (!$key) {
             throw new Failure('api_key_missing');
         }
@@ -53,5 +72,7 @@ class Settings
         unset($data['api_key'], $data['clear_key']);
         $settings->options = $data;
         $settings->save();
+        $this->record = $settings;
+        $this->loaded = true;
     }
 }
